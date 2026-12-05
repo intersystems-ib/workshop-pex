@@ -6,12 +6,15 @@ import com.intersystems.enslib.pex.*;
  * Simple Business Process implemented in Java.
  * Receives a request and sends it to TargetConfigName.
  */
+@ClassMetadata(Description = "Custom Java Business Process, it sends messages to BO")
 public class FirstProcess extends BusinessProcess {
     
     /** TargetConfigName: production element name where message will be sent to */
+    @FieldMetadata(IsRequired = true,Description = "It is defined the business host which receives the message from the BP",Category = "Basic", DataType = "Ens.DataType.ConfigName")
     public String TargetConfigName;
 
     /** Timeout when sending a message to TargetConfigName  */
+    @FieldMetadata(IsRequired = true,Description = "Maximum time to wait for the response from TargetConfigName before the HasTimedOut timer fires. ISO 8601 duration format (e.g. PT10S = 10 seconds)",Category = "Basic")
     public String Timeout = "PT10S";
     
     /**
@@ -26,6 +29,8 @@ public class FirstProcess extends BusinessProcess {
         } else {
             LOGINFO("TargetConfigname=" + TargetConfigName);
         }
+
+        LOGINFO("The TimeOut is " + Timeout);
         
         return;
     }
@@ -48,7 +53,7 @@ public class FirstProcess extends BusinessProcess {
         if (completionKey != "HasTimedOut") {
             response = (FirstMessage) callResponse;
         }
-        LOGINFO("Response:" + response.toString());
+        LOGINFO("Response:" + ((FirstMessage) response).value);
         return response;
     }
     
